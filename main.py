@@ -1,29 +1,41 @@
 import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TOKEN = os.getenv("GITHUB_TOKEN")
+
+HEADERS = {
+    "Authorization": f"Bearer {TOKEN}",
+    "Accept": "application/vnd.github+json"
+}
 
 def ambil_user(username):
     url = f"https://api.github.com/users/{username}"
 
     try:
-        response = requests.get(url, timeout=10)
+        response = requests.get(url, headers=HEADERS, timeout=10)
 
         if response.status_code == 200:
             return response.json()
         else:
+            print("Error API:", response.status_code, response.text[:200])
             return None
 
     except requests.RequestException:
         return None
 
-
 def ambil_repo(username):
     url = f"https://api.github.com/users/{username}/repos"
 
     try:
-        response = requests.get(url, timeout=10)
+        response = requests.get(url, headers=HEADERS, timeout=10)
 
         if response.status_code == 200:
             return response.json()
         else:
+            print("Error API:", response.status_code, response.text[:200])
             return None
 
     except requests.RequestException:
