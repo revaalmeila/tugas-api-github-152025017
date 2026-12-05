@@ -26,13 +26,13 @@ GitHub Profile Viewer merupakan program berbasis Python yang menggunakan GitHub 
    venv\Scripts\activate
    ```
 
-5. Install library yang dibutuhkan:
+5. Install library:
 
    ```powershell
    pip install requests python-dotenv
    ```
 
-6. Buat file `.env` di folder project dan isi dengan GitHub Personal Access Token milik sendiri:
+6. Buat file `.env` dan isi dengan token GitHub milik sendiri:
 
    ```env
    GITHUB_TOKEN=isi_token_github_kamu
@@ -46,6 +46,11 @@ GitHub Profile Viewer merupakan program berbasis Python yang menggunakan GitHub 
 
 8. Masukkan username GitHub yang ingin dicari.
 
-**Catatan Keamanan:** File `.env` berisi token rahasia dan tidak boleh diunggah ke GitHub atau dibagikan kepada orang lain.
+**Catatan Keamanan:** File `.env` berisi token rahasia. Jangan unggah file tersebut ke GitHub atau membagikannya kepada orang lain.
 
 ![Hasil Program GitHub Profile Viewer](screenshot.png)
+
+1. Inisialisasi repository.
+2. Menambahkan program GitHub Profile Viewer.
+3. Memperbarui program dan menambahkan screenshot.
+4. Menambahkan dokumentasi dan informasi penggunaan program.
